@@ -1,3 +1,8 @@
+// Load build-time env vars from a local .env file (if present) so values like
+// CREATOR_URL are available to the data files. In Cloudflare, set these as
+// build environment variables instead.
+require("dotenv").config();
+
 // Eleventy config for the Miranda Rentals site.
 //
 // Data-driven pages (the bilingual city landing pages) live in `src/` and are

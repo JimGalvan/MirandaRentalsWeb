@@ -450,6 +450,14 @@ a { color: inherit; }
   gap: 16px 20px;
 }
 .footer .tagline { font-weight: 800; font-size: 22px; }
+.footer-credit {
+  max-width: 1120px;
+  margin: 20px auto 0;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, .55);
+}
+.footer-credit a { color: rgba(255, 255, 255, .8); text-decoration: underline; }
+.footer-credit a:hover { color: #fff; }
 .footer .btn {
   background: var(--yellow);
   color: var(--ink);

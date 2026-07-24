@@ -48,7 +48,17 @@
         }{{ "," if not loop.last }}
         {%- endfor %}
       ]
-    }
+    }{% if creator.name %},
+    {
+      "@type": "WebPage",
+      "@id": "{{ site.url }}{{ path }}#webpage",
+      "url": "{{ site.url }}{{ path }}",
+      "creator": {
+        "@type": "Organization",
+        "name": {{ creator.name | dump | safe }}{% if creator.url %},
+        "url": {{ creator.url | dump | safe }}{% endif %}
+      }
+    }{% endif %}
   ]
 }
 </script>
@@ -141,6 +151,16 @@
       <div class="tagline">{{ t.footer_tagline }}</div>
       <a href="#contact" class="btn">{{ t.footer_btn }}</a>
     </div>
+    {%- if creator.name %}
+    <div class="footer-credit">
+      {{ t.made_by }}
+      {%- if creator.url %}
+      <a href="{{ creator.url }}" target="_blank" rel="noopener">{{ creator.name }}</a>
+      {%- else %}
+      {{ creator.name }}
+      {%- endif %}
+    </div>
+    {%- endif %}
   </div>
 </div>
 <script src="/js/contact.js"></script>

@@ -32,7 +32,8 @@
       "send": "SEND"
     },
     "footer_tagline": "Let's plan your party 🎈",
-    "footer_btn": "Contact us"
+    "footer_btn": "Contact us",
+    "made_by": "Website by"
   },
   "es": {
     "banner": "🎉 Entrega y recolección disponibles — el precio varía según la distancia",
@@ -67,6 +68,7 @@
       "send": "ENVIAR"
     },
     "footer_tagline": "¡Planeemos tu fiesta! 🎈",
-    "footer_btn": "Contáctanos"
+    "footer_btn": "Contáctanos",
+    "made_by": "Sitio web por"
   }
 }

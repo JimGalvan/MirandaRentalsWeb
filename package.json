@@ -6,9 +6,12 @@
   "scripts": {
     "build": "eleventy",
     "dev": "eleventy --serve",
-    "deploy": "eleventy && npx wrangler deploy"
+    "deploy": "npx wrangler deploy"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.0.0"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2"
   }
 }
