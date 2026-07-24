@@ -6,8 +6,9 @@
   "main": "worker.js",
   "compatibility_date": "2025-06-01",
   "assets": {
-    // Static files live at the repo root.
-    "directory": ".",
+    // Static files are the Eleventy build output. Run `npm run build`
+    // (or `npm run deploy`) to (re)generate _site before deploying.
+    "directory": "_site",
     // Lets worker.js serve assets via env.ASSETS.fetch().
     "binding": "ASSETS"
   }

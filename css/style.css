@@ -414,6 +414,26 @@ a { color: inherit; }
   font-family: Poppins, sans-serif;
 }
 
+/* City landing pages */
+.header-right { display: flex; align-items: center; gap: 14px; }
+.lang-switch { display: flex; gap: 6px; font-weight: 700; font-size: 13px; }
+.lang-switch a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 4px 7px;
+  border-radius: 7px;
+}
+.lang-switch a:hover { color: var(--ink); }
+.lang-switch a.active { color: var(--ink); background: var(--line); }
+.deliver-to {
+  font-size: 14px !important;
+  color: var(--muted);
+  max-width: 560px !important;
+}
+.faq { display: flex; flex-direction: column; gap: 18px; max-width: 720px; }
+.faq-q { font-weight: 700; font-size: 15.5px; }
+.faq-a { font-size: 14px; color: var(--muted); line-height: 1.6; margin-top: 4px; }
+
 /* Footer */
 .footer {
   background: var(--ink);

@@ -1,0 +1,32 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{%- set core = ["/", "/pricing-tables-chairs.html", "/pricing-individual-rentals.html", "/pricing-bundle-deals.html", "/pricing-snack-cart.html"] %}
+{%- for p in core %}
+  <url>
+    <loc>{{ site.url }}{{ p }}</loc>
+    <lastmod>{{ buildDate }}</lastmod>
+  </url>
+{%- endfor %}
+{%- for c in cities %}
+{%- set enUrl = "/party-rentals-" + c.slug + ".html" %}
+{%- set esUrl = "/es/renta-para-fiestas-" + c.slug + ".html" %}
+  <url>
+    <loc>{{ site.url }}{{ enUrl }}</loc>
+    <lastmod>{{ buildDate }}</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="{{ site.url }}{{ enUrl }}"/>
+    <xhtml:link rel="alternate" hreflang="es" href="{{ site.url }}{{ esUrl }}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ enUrl }}"/>
+  </url>
+  <url>
+    <loc>{{ site.url }}{{ esUrl }}</loc>
+    <lastmod>{{ buildDate }}</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="{{ site.url }}{{ enUrl }}"/>
+    <xhtml:link rel="alternate" hreflang="es" href="{{ site.url }}{{ esUrl }}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ enUrl }}"/>
+  </url>
+{%- endfor %}
+</urlset>

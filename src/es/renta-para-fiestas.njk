@@ -1,0 +1,11 @@
+---
+pagination:
+  data: cities
+  size: 1
+  alias: city
+permalink: "es/renta-para-fiestas-{{ city.slug }}.html"
+layout: layouts/city.njk
+lang: es
+eleventyComputed:
+  title: "Renta para Fiestas en {{ city.name }}"
+---

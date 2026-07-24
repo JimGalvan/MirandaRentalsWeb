@@ -1,0 +1,30 @@
+[
+  {
+    "slug": "chula-vista",
+    "name": "Chula Vista",
+    "en": {
+      "neighborhoods": ["Eastlake", "Otay Ranch", "Rancho del Rey", "Bonita", "Terra Nova", "Millenia"],
+      "intro": "Miranda Rentals delivers tables, chairs, canopies and our lit-up snack cart across Chula Vista — set up and ready before your first guest arrives.",
+      "delivery_note": "We deliver throughout Chula Vista with same-day setup and pickup. Delivery is a flat trip fee based on distance from our South Bay base — text us your address for an exact quote.",
+      "venues_line": "A go-to for backyard parties, quinceañeras and birthdays near Memorial Park, Eucalyptus Park and Chula Vista community halls.",
+      "faq": [
+        { "q": "How much is delivery to Chula Vista?", "a": "Delivery is a flat fee based on distance from our South Bay base. Text your address to (619) 373-3905 and we'll send an exact quote." },
+        { "q": "Do you set up the tables and canopies?", "a": "Yes — we deliver, set up and pick everything up afterward. You just enjoy the party." },
+        { "q": "Can I rent everything for a quinceañera in Chula Vista?", "a": "Absolutely. Our bundle deals combine tables, chairs and canopies to comfortably seat 30 to 70+ guests." },
+        { "q": "How far ahead should I book?", "a": "Popular weekends fill up fast — we recommend reserving 2 to 3 weeks out, but text us anytime and we'll do our best." }
+      ]
+    },
+    "es": {
+      "neighborhoods": ["Eastlake", "Otay Ranch", "Rancho del Rey", "Bonita", "Terra Nova", "Millenia"],
+      "intro": "Miranda Rentals lleva mesas, sillas, carpas y nuestro carrito de snacks iluminado a todo Chula Vista — instalado y listo antes de que llegue tu primer invitado.",
+      "delivery_note": "Entregamos en todo Chula Vista con instalación y recolección el mismo día. La entrega es una tarifa fija según la distancia desde nuestra base en South Bay — envíanos tu dirección por mensaje para una cotización exacta.",
+      "venues_line": "El favorito para fiestas en el patio, quinceañeras y cumpleaños cerca de Memorial Park, Eucalyptus Park y los salones comunitarios de Chula Vista.",
+      "faq": [
+        { "q": "¿Cuánto cuesta la entrega en Chula Vista?", "a": "La entrega es una tarifa fija según la distancia desde nuestra base en South Bay. Envía tu dirección al (619) 373-3905 y te mandamos una cotización exacta." },
+        { "q": "¿Ustedes instalan las mesas y las carpas?", "a": "Sí — entregamos, instalamos y recogemos todo al final. Tú solo disfruta la fiesta." },
+        { "q": "¿Puedo rentar todo para una quinceañera en Chula Vista?", "a": "Claro. Nuestros paquetes combinan mesas, sillas y carpas para acomodar cómodamente de 30 a 70+ invitados." },
+        { "q": "¿Con cuánta anticipación debo reservar?", "a": "Los fines de semana populares se llenan rápido — recomendamos reservar de 2 a 3 semanas antes, pero escríbenos cuando sea y haremos lo posible." }
+      ]
+    }
+  }
+]

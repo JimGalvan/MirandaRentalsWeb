@@ -34,8 +34,11 @@ document.addEventListener("DOMContentLoaded", function () {
         if (f.value) payload._gotcha = f.value;
         return;
       }
-      var placeholder = f.getAttribute("placeholder") || f.name || "field";
-      var key = placeholder.replace("*", "").trim().toLowerCase();
+      // Prefer an explicit name attribute (stable, language-independent) so
+      // bilingual pages send consistent English keys the Worker expects;
+      // fall back to the placeholder for the older hand-written pages.
+      var raw = f.getAttribute("name") || f.getAttribute("placeholder") || "field";
+      var key = raw.replace("*", "").trim().toLowerCase();
       payload[key] = f.value;
     });
 

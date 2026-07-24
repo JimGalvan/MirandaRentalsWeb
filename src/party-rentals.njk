@@ -1,0 +1,11 @@
+---
+pagination:
+  data: cities
+  size: 1
+  alias: city
+permalink: "party-rentals-{{ city.slug }}.html"
+layout: layouts/city.njk
+lang: en
+eleventyComputed:
+  title: "Party Rentals in {{ city.name }}"
+---

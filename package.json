@@ -1,0 +1,14 @@
+{
+  "name": "miranda-rentals-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Miranda Rentals marketing site — static pages built with Eleventy, served by a Cloudflare Worker.",
+  "scripts": {
+    "build": "eleventy",
+    "dev": "eleventy --serve",
+    "deploy": "eleventy && npx wrangler deploy"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.0.0"
+  }
+}

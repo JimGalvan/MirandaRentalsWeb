@@ -1,0 +1,72 @@
+{
+  "en": {
+    "banner": "🎉 Delivery & pickup available — price varies per distance",
+    "nav_home": "Home",
+    "nav_pricing": "Pricing",
+    "nav_contact": "Contact",
+    "cta_quote": "Get a quote",
+    "title_prefix": "Party Rentals in",
+    "hero_prefix": "Party rentals in",
+    "deliver_to": "Proudly delivering across",
+    "services_title": "Everything you need in",
+    "card_cta": "VIEW PRICING",
+    "services": [
+      { "cls": "red", "img": "/media/table.jpeg", "alt": "Folding table", "title": "Tables & Chairs", "desc": "Ready-made table and chair packages sized for gatherings small to extra large — clean, sturdy and delivered ready to go.", "href": "/pricing-tables-chairs.html" },
+      { "cls": "blue", "img": "/media/canopy_10x10.jpeg", "alt": "10x10 canopy", "title": "Individual Rentals", "desc": "Rent exactly what you need, piece by piece — tables, chairs, canopies, linens and chair covers.", "href": "/pricing-individual-rentals.html" },
+      { "cls": "green", "img": "/media/canopy_10x30_bundle.jpeg", "alt": "10x30 canopy", "title": "Bundle Deals", "desc": "Fixed bundle deals that actually save money — tables, chairs and canopies packaged together for any size party.", "href": "/pricing-bundle-deals.html" },
+      { "cls": "orange", "img": "/media/snack_cart.jpeg", "alt": "Snack cart", "title": "Snack Cart", "desc": "A lit-up snack cart stocked with candy and treats — the crowd favorite at any celebration.", "href": "/pricing-snack-cart.html" }
+    ],
+    "faq_title": "Frequently asked questions",
+    "contact_eyebrow": "CONTACT US",
+    "contact_h2": "Need a fast quote? Text us now:",
+    "form": {
+      "name": "Name",
+      "email": "Email*",
+      "phone": "Phone*",
+      "event_date": "Event Date*",
+      "event_location": "Event Location",
+      "message": "Tell us more about your event or what you're looking for",
+      "preferred": "Preferred Contact Method? (Call/Text/Email)",
+      "surface": "Set Up Surface",
+      "stairs": "Stairs at Location?",
+      "send": "SEND"
+    },
+    "footer_tagline": "Let's plan your party 🎈",
+    "footer_btn": "Contact us"
+  },
+  "es": {
+    "banner": "🎉 Entrega y recolección disponibles — el precio varía según la distancia",
+    "nav_home": "Inicio",
+    "nav_pricing": "Precios",
+    "nav_contact": "Contacto",
+    "cta_quote": "Pedir cotización",
+    "title_prefix": "Renta para Fiestas en",
+    "hero_prefix": "Renta para fiestas en",
+    "deliver_to": "Con orgullo entregamos en",
+    "services_title": "Todo lo que necesitas en",
+    "card_cta": "VER PRECIOS",
+    "services": [
+      { "cls": "red", "img": "/media/table.jpeg", "alt": "Mesa plegable", "title": "Mesas y Sillas", "desc": "Paquetes de mesas y sillas para reuniones desde pequeñas hasta extra grandes — limpias, resistentes y entregadas listas para usar.", "href": "/pricing-tables-chairs.html" },
+      { "cls": "blue", "img": "/media/canopy_10x10.jpeg", "alt": "Carpa 10x10", "title": "Renta Individual", "desc": "Renta exactamente lo que necesitas, pieza por pieza — mesas, sillas, carpas, manteles y forros para sillas.", "href": "/pricing-individual-rentals.html" },
+      { "cls": "green", "img": "/media/canopy_10x30_bundle.jpeg", "alt": "Carpa 10x30", "title": "Paquetes", "desc": "Paquetes con precio fijo que de verdad ahorran — mesas, sillas y carpas juntas para fiestas de cualquier tamaño.", "href": "/pricing-bundle-deals.html" },
+      { "cls": "orange", "img": "/media/snack_cart.jpeg", "alt": "Carrito de snacks", "title": "Carrito de Snacks", "desc": "Un carrito de snacks iluminado lleno de dulces y golosinas — el favorito de todos en cualquier celebración.", "href": "/pricing-snack-cart.html" }
+    ],
+    "faq_title": "Preguntas frecuentes",
+    "contact_eyebrow": "CONTÁCTANOS",
+    "contact_h2": "¿Necesitas una cotización rápida? Escríbenos:",
+    "form": {
+      "name": "Nombre",
+      "email": "Correo*",
+      "phone": "Teléfono*",
+      "event_date": "Fecha del evento*",
+      "event_location": "Lugar del evento",
+      "message": "Cuéntanos más sobre tu evento o lo que buscas",
+      "preferred": "¿Método de contacto preferido? (Llamada/Texto/Correo)",
+      "surface": "Superficie de instalación",
+      "stairs": "¿Hay escaleras en el lugar?",
+      "send": "ENVIAR"
+    },
+    "footer_tagline": "¡Planeemos tu fiesta! 🎈",
+    "footer_btn": "Contáctanos"
+  }
+}
