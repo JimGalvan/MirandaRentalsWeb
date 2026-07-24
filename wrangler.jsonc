@@ -1,0 +1,16 @@
+{
+  // Cloudflare Worker config for the Miranda Rentals site.
+  // Serves the static HTML/CSS/JS at the repo root AND runs worker.js,
+  // which handles POST /contact (see worker.js).
+  "name": "miranda-rentals-web",
+  "main": "worker.js",
+  "compatibility_date": "2025-06-01",
+  "assets": {
+    // Static files live at the repo root.
+    "directory": ".",
+    // Lets worker.js serve assets via env.ASSETS.fetch().
+    "binding": "ASSETS"
+  }
+  // Environment variables (set in the dashboard, NOT here):
+  //   contact_email, RESEND_API_KEY, and optionally MAIL_FROM
+}

@@ -1,16 +1,32 @@
-// Cloudflare Pages Function — handles POST /contact
+// Cloudflare Worker entry point.
+// Static assets (HTML/CSS/JS) are served automatically by the assets binding.
+// This script only needs to handle the dynamic /contact endpoint; anything
+// else falls through to the static files via env.ASSETS.
 //
-// Required environment variables (set in the Cloudflare Pages dashboard:
-//   Settings → Environment variables):
-//   - contact_email     : the inbox that should receive quote requests
-//   - RESEND_API_KEY    : API key from https://resend.com (free tier)
-//   - MAIL_FROM         : (optional) verified sender, e.g. "quotes@yourdomain.com".
-//                         Defaults to Resend's shared onboarding@resend.dev sandbox
-//                         address, which works for testing before you verify a domain.
+// Required environment variables (set in the dashboard:
+//   Worker → Settings → Variables and Secrets):
+//   - contact_email   : inbox that should receive quote requests
+//   - RESEND_API_KEY  : API key from https://resend.com (free tier)
+//   - MAIL_FROM       : (optional) verified sender, e.g. "quotes@yourdomain.com".
+//                       Defaults to Resend's shared onboarding@resend.dev sandbox
+//                       address, which can only deliver to your Resend account email
+//                       until you verify a domain.
 
-export async function onRequestPost(context) {
-  const { request, env } = context;
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
 
+    if (url.pathname === "/contact") {
+      if (request.method === "POST") return handleContact(request, env);
+      return json({ error: "Method not allowed." }, 405);
+    }
+
+    // Not our route — serve a static file (or its 404).
+    return env.ASSETS.fetch(request);
+  },
+};
+
+async function handleContact(request, env) {
   const to = env.contact_email;
   const apiKey = env.RESEND_API_KEY;
   const from = env.MAIL_FROM || "Miranda Rentals <onboarding@resend.dev>";
