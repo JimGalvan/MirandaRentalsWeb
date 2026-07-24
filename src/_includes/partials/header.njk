@@ -1,0 +1,19 @@
+{%- set t = i18n[lang] -%}
+<div class="banner">{{ t.banner }}</div>
+<div class="header">
+  <a href="/" class="brand">Miranda <span>Rentals</span></a>
+  <nav class="nav">
+    <a href="/"{% if activeNav == "home" %} class="active"{% endif %}>{{ t.nav_home }}</a>
+    <a href="/#pricing"{% if activeNav == "pricing" %} class="active"{% endif %}>{{ t.nav_pricing }}</a>
+    <a href="#contact">{{ t.nav_contact }}</a>
+  </nav>
+  <div class="header-right">
+    {%- if alternates %}
+    <div class="lang-switch" aria-label="Language">
+      <a href="{{ alternates.en }}"{% if lang == "en" %} class="active" aria-current="true"{% endif %}>EN</a>
+      <a href="{{ alternates.es }}"{% if lang == "es" %} class="active" aria-current="true"{% endif %}>ES</a>
+    </div>
+    {%- endif %}
+    <a href="#contact" class="btn-quote">{{ t.cta_quote }}</a>
+  </div>
+</div>

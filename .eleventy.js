@@ -12,17 +12,13 @@ require("dotenv").config();
 // serves (see wrangler.jsonc: assets.directory = "_site").
 module.exports = function (eleventyConfig) {
   // Source path (relative to project root) -> output path (relative to _site).
+  // All pages are now generated from src/ templates; only static assets are
+  // copied through.
   const passthrough = {
     css: "css",
     js: "js",
     media: "media",
     "favicon.svg": "favicon.svg",
-    // Existing hand-written pages — not templatized yet, copied as-is.
-    "index.html": "index.html",
-    "pricing-tables-chairs.html": "pricing-tables-chairs.html",
-    "pricing-snack-cart.html": "pricing-snack-cart.html",
-    "pricing-individual-rentals.html": "pricing-individual-rentals.html",
-    "pricing-bundle-deals.html": "pricing-bundle-deals.html",
   };
   for (const [src, out] of Object.entries(passthrough)) {
     eleventyConfig.addPassthroughCopy({ [src]: out });

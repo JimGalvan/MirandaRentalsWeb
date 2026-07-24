@@ -2,86 +2,21 @@
 {%- set c = city[lang] -%}
 {%- set enUrl = "/party-rentals-" + city.slug + ".html" -%}
 {%- set esUrl = "/es/renta-para-fiestas-" + city.slug + ".html" -%}
+{%- set alternates = { "en": enUrl, "es": esUrl } -%}
 {%- set path = esUrl if lang == "es" else enUrl -%}
+{%- set canonical = site.url + path -%}
+{%- set title = t.title_prefix + " " + city.name + " — Tables, Chairs & Canopies" -%}
+{%- set description = c.intro -%}
+{%- set faq = c.faq -%}
+{%- set areaServed = city.name + ", CA" -%}
 <!DOCTYPE html>
 <html lang="{{ lang }}">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ t.title_prefix }} {{ city.name }} — Tables, Chairs &amp; Canopies | {{ site.name }}</title>
-<meta name="description" content="{{ c.intro }}">
-<link rel="canonical" href="{{ site.url }}{{ path }}">
-<link rel="alternate" hreflang="en" href="{{ site.url }}{{ enUrl }}">
-<link rel="alternate" hreflang="es" href="{{ site.url }}{{ esUrl }}">
-<link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ enUrl }}">
-<meta property="og:type" content="website">
-<meta property="og:title" content="{{ t.title_prefix }} {{ city.name }} — {{ site.name }}">
-<meta property="og:description" content="{{ c.intro }}">
-<meta property="og:url" content="{{ site.url }}{{ path }}">
-<meta property="og:image" content="{{ site.url }}/media/canopy_10x30_bundle.jpeg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="stylesheet" href="/css/style.css">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "LocalBusiness",
-      "@id": "{{ site.url }}/#business",
-      "name": {{ site.name | dump | safe }},
-      "url": "{{ site.url }}",
-      "telephone": "+1{{ site.phone_sms }}",
-      "image": "{{ site.url }}/media/table.jpeg",
-      "priceRange": "$$",
-      "areaServed": { "@type": "City", "name": "{{ city.name }}, CA" }
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {%- for f in c.faq %}
-        {
-          "@type": "Question",
-          "name": {{ f.q | dump | safe }},
-          "acceptedAnswer": { "@type": "Answer", "text": {{ f.a | dump | safe }} }
-        }{{ "," if not loop.last }}
-        {%- endfor %}
-      ]
-    }{% if creator.name %},
-    {
-      "@type": "WebPage",
-      "@id": "{{ site.url }}{{ path }}#webpage",
-      "url": "{{ site.url }}{{ path }}",
-      "creator": {
-        "@type": "Organization",
-        "name": {{ creator.name | dump | safe }}{% if creator.url %},
-        "url": {{ creator.url | dump | safe }}{% endif %}
-      }
-    }{% endif %}
-  ]
-}
-</script>
+{% include "partials/head.njk" %}
 </head>
 <body>
 <div class="page">
-  <div class="banner">{{ t.banner }}</div>
-  <div class="header">
-    <a href="/index.html" class="brand">Miranda <span>Rentals</span></a>
-    <nav class="nav">
-      <a href="/index.html">{{ t.nav_home }}</a>
-      <a href="/index.html#pricing">{{ t.nav_pricing }}</a>
-      <a href="#contact">{{ t.nav_contact }}</a>
-    </nav>
-    <div class="header-right">
-      <div class="lang-switch" aria-label="Language">
-        <a href="{{ enUrl }}"{% if lang == "en" %} class="active" aria-current="true"{% endif %}>EN</a>
-        <a href="{{ esUrl }}"{% if lang == "es" %} class="active" aria-current="true"{% endif %}>ES</a>
-      </div>
-      <a href="#contact" class="btn-quote">{{ t.cta_quote }}</a>
-    </div>
-  </div>
-
+{% include "partials/header.njk" %}
   <div class="wide" style="flex:1">
     <div class="hero">
       <div class="confetti" style="left:10%;top:44px;width:14px;height:14px;border-radius:50%;background:#4DA3FF"></div>
@@ -123,45 +58,9 @@
         {% endfor %}
       </div>
     </div>
-
-    <div class="contact" id="contact">
-      <div class="contact-inner">
-        <div class="eyebrow">{{ t.contact_eyebrow }}</div>
-        <h2>{{ t.contact_h2 }} <a href="sms:{{ site.phone_sms }}">{{ site.phone_display }}</a></h2>
-        <form class="contact-form">
-          <input type="text" name="name" placeholder="{{ t.form.name }}">
-          <input type="email" name="email" placeholder="{{ t.form.email }}" required>
-          <input type="tel" name="phone" placeholder="{{ t.form.phone }}" required>
-          <input type="text" name="event date" placeholder="{{ t.form.event_date }}" required>
-          <input type="text" name="event location" placeholder="{{ t.form.event_location }}">
-          <textarea name="message" placeholder="{{ t.form.message }}" rows="5"></textarea>
-          <input type="text" name="preferred contact method" placeholder="{{ t.form.preferred }}">
-          <input type="text" name="set up surface" placeholder="{{ t.form.surface }}">
-          <input type="text" name="stairs at location" placeholder="{{ t.form.stairs }}">
-          <div class="contact-submit-wrap">
-            <button type="submit" class="contact-submit">{{ t.form.send }}</button>
-          </div>
-        </form>
-      </div>
-    </div>
   </div>
-
-  <div class="footer">
-    <div class="footer-inner">
-      <div class="tagline">{{ t.footer_tagline }}</div>
-      <a href="#contact" class="btn">{{ t.footer_btn }}</a>
-    </div>
-    {%- if creator.name %}
-    <div class="footer-credit">
-      {{ t.made_by }}
-      {%- if creator.url %}
-      <a href="{{ creator.url }}" target="_blank" rel="noopener">{{ creator.name }}</a>
-      {%- else %}
-      {{ creator.name }}
-      {%- endif %}
-    </div>
-    {%- endif %}
-  </div>
+{% include "partials/contact.njk" %}
+{% include "partials/footer.njk" %}
 </div>
 <script src="/js/contact.js"></script>
 </body>

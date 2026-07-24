@@ -1,0 +1,17 @@
+{%- set lang = lang or "en" -%}
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+{% include "partials/head.njk" %}
+</head>
+<body>
+<div class="page">
+{% include "partials/header.njk" %}
+{{ content | safe }}
+{% include "partials/contact.njk" %}
+{% include "partials/footer.njk" %}
+</div>
+<script src="/js/contact.js"></script>
+<script src="/js/lightbox.js"></script>
+</body>
+</html>

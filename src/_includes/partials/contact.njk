@@ -1,0 +1,21 @@
+{%- set t = i18n[lang] -%}
+<div class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="eyebrow">{{ t.contact_eyebrow }}</div>
+    <h2>{{ t.contact_h2 }} <a href="sms:{{ site.phone_sms }}">{{ site.phone_display }}</a></h2>
+    <form class="contact-form">
+      <input type="text" name="name" placeholder="{{ t.form.name }}">
+      <input type="email" name="email" placeholder="{{ t.form.email }}" required>
+      <input type="tel" name="phone" placeholder="{{ t.form.phone }}" required>
+      <input type="text" name="event date" placeholder="{{ t.form.event_date }}" required>
+      <input type="text" name="event location" placeholder="{{ t.form.event_location }}">
+      <textarea name="message" placeholder="{{ t.form.message }}" rows="5"></textarea>
+      <input type="text" name="preferred contact method" placeholder="{{ t.form.preferred }}">
+      <input type="text" name="set up surface" placeholder="{{ t.form.surface }}">
+      <input type="text" name="stairs at location" placeholder="{{ t.form.stairs }}">
+      <div class="contact-submit-wrap">
+        <button type="submit" class="contact-submit">{{ t.form.send }}</button>
+      </div>
+    </form>
+  </div>
+</div>

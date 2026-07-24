@@ -1,0 +1,60 @@
+{%- set t = i18n[lang] -%}
+{%- set canonicalUrl = canonical or (site.url + page.url) -%}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }} | {{ site.name }}</title>
+<meta name="description" content="{{ description }}">
+<link rel="canonical" href="{{ canonicalUrl }}">
+{%- if alternates %}
+<link rel="alternate" hreflang="en" href="{{ site.url }}{{ alternates.en }}">
+<link rel="alternate" hreflang="es" href="{{ site.url }}{{ alternates.es }}">
+<link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ alternates.en }}">
+{%- endif %}
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ title }} — {{ site.name }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ canonicalUrl }}">
+<meta property="og:image" content="{{ site.url }}{{ ogImage or '/media/canopy_10x30_bundle.jpeg' }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LocalBusiness",
+      "@id": "{{ site.url }}/#business",
+      "name": {{ site.name | dump | safe }},
+      "url": "{{ site.url }}",
+      "telephone": "+1{{ site.phone_sms }}",
+      "image": "{{ site.url }}/media/table.jpeg",
+      "priceRange": "$$",
+      "areaServed": {{ (areaServed or "Chula Vista, National City, Imperial Beach and the South Bay of San Diego, CA") | dump | safe }}
+    },
+    {
+      "@type": "WebPage",
+      "@id": "{{ canonicalUrl }}#webpage",
+      "url": "{{ canonicalUrl }}"{% if creator.name %},
+      "creator": {
+        "@type": "Organization",
+        "name": {{ creator.name | dump | safe }}{% if creator.url %},
+        "url": {{ creator.url | dump | safe }}{% endif %}
+      }{% endif %}
+    }{% if faq %},
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {%- for f in faq %}
+        {
+          "@type": "Question",
+          "name": {{ f.q | dump | safe }},
+          "acceptedAnswer": { "@type": "Answer", "text": {{ f.a | dump | safe }} }
+        }{{ "," if not loop.last }}
+        {%- endfor %}
+      ]
+    }{% endif %}
+  ]
+}
+</script>

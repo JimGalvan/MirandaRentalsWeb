@@ -1,0 +1,17 @@
+{%- set t = i18n[lang] -%}
+<div class="footer">
+  <div class="footer-inner">
+    <div class="tagline">{{ t.footer_tagline }}</div>
+    <a href="#contact" class="btn">{{ t.footer_btn }}</a>
+  </div>
+  {%- if creator.name %}
+  <div class="footer-credit">
+    {{ t.made_by }}
+    {%- if creator.url %}
+    <a href="{{ creator.url }}" target="_blank" rel="noopener">{{ creator.name }}</a>
+    {%- else %}
+    {{ creator.name }}
+    {%- endif %}
+  </div>
+  {%- endif %}
+</div>

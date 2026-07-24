@@ -1,0 +1,35 @@
+---
+layout: layouts/base.njk
+permalink: /
+lang: en
+activeNav: home
+title: "Party Equipment Rentals in Chula Vista & the South Bay"
+description: "Tables, chairs, canopies and snack cart rentals for birthdays, quinceañeras and every celebration across the South Bay of San Diego."
+ogImage: /media/canopy_10x30_bundle.jpeg
+---
+<div class="wide" style="flex:1">
+  <div class="hero">
+    <div class="confetti" style="left:10%;top:44px;width:14px;height:14px;border-radius:50%;background:#4DA3FF"></div>
+    <div class="confetti" style="right:14%;top:70px;width:12px;height:12px;border-radius:3px;background:#FFD43B;transform:rotate(20deg)"></div>
+    <div class="confetti" style="left:18%;bottom:50px;width:10px;height:10px;border-radius:3px;background:#3CBA6E;transform:rotate(-15deg)"></div>
+    <div class="confetti" style="right:9%;bottom:80px;width:14px;height:14px;border-radius:50%;background:#E7413C"></div>
+    <h1>Party equipment,<br><span>rented easy.</span></h1>
+    <p>Tables, chairs, canopies and more for birthdays, quinceañeras and every celebration in between.</p>
+  </div>
+
+  <div class="sections" id="pricing">
+    <h2>What do you need for your party?</h2>
+    <div class="card-grid">
+      {% for s in i18n[lang].services %}
+      <div class="card {{ s.cls }}">
+        <div class="card-head">{{ s.title }}</div>
+        <img src="{{ s.img }}" alt="{{ s.alt }}">
+        <div class="card-body">
+          <p>{{ s.desc }}</p>
+          <a href="{{ s.href }}" class="card-cta">{{ i18n[lang].card_cta }}</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
